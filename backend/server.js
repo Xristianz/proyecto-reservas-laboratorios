@@ -10,6 +10,8 @@ import equipoRoutes from './routes/equipos.js';
 import horarioRoutes from './routes/horarios.js';
 import incidenciaRoutes from './routes/incidencias.js';
 import reservaRoutes from './routes/reservas.js';
+import notificacionRoutes from './routes/notificaciones.js';
+import reporteRoutes from './routes/reportes.js';
 
 const app = express();
 app.use(cors());
@@ -38,5 +40,7 @@ app.use('/api/equipos', equipoRoutes);
 app.use('/api/horarios', horarioRoutes);
 app.use('/api/incidencias', incidenciaRoutes);
 app.use('/api/reservas', reservaRoutes);
+app.use('/api/notificaciones', notificacionRoutes);
+app.use('/api/reportes', reporteRoutes);
 
 app.listen(3000, () => console.log('API corriendo en http://localhost:3000'));
