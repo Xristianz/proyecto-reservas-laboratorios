@@ -55,3 +55,14 @@ export const incidenciaService = {
   actualizar: (id, datos) =>
     apiFetch(`/incidencias/${id}`, { method: 'PATCH', body: JSON.stringify(datos) }),
 };
+
+export const reservaService = {
+  listar: () => apiFetch('/reservas'),
+  crear: (r) => apiFetch('/reservas', { method: 'POST', body: JSON.stringify(r) }),
+  resolver: (id, estado, mensaje_admin) =>
+    apiFetch(`/reservas/${id}/resolver`, {
+      method: 'PATCH',
+      body: JSON.stringify({ estado, mensaje_admin }),
+    }),
+  cancelar: (id) => apiFetch(`/reservas/${id}/cancelar`, { method: 'PATCH' }),
+};
