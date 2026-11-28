@@ -29,6 +29,7 @@
     </section>
 
     <CalendarioSemanal ref="calRef" />
+    <BandejaNotificaciones />
     <MisReservas ref="histRef" @cancelada="refrescarCalendario" />
     <ReportarIncidencia />
   </div>
@@ -41,6 +42,7 @@ import { useAuthStore } from '@/stores/auth';
 import { labService, equipoService, reservaService } from '@/services/api';
 import CalendarioSemanal from '@/components/CalendarioSemanal.vue';
 import MisReservas from '@/components/MisReservas.vue';
+import BandejaNotificaciones from '@/components/BandejaNotificaciones.vue';
 import ReportarIncidencia from '@/components/ReportarIncidencia.vue';
 
 function obtenerHoyLocal() {

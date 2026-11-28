@@ -66,3 +66,8 @@ export const reservaService = {
     }),
   cancelar: (id) => apiFetch(`/reservas/${id}/cancelar`, { method: 'PATCH' }),
 };
+
+export const notificacionService = {
+  listar: () => apiFetch('/notificaciones'),
+  marcarLeida: (id) => apiFetch(`/notificaciones/${id}/leer`, { method: 'PATCH' }),
+};
