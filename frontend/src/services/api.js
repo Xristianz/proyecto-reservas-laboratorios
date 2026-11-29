@@ -71,3 +71,7 @@ export const notificacionService = {
   listar: () => apiFetch('/notificaciones'),
   marcarLeida: (id) => apiFetch(`/notificaciones/${id}/leer`, { method: 'PATCH' }),
 };
+
+export const reporteService = {
+  obtener: () => apiFetch('/reportes'),
+};

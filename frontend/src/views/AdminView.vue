@@ -22,6 +22,7 @@
     <CrudHorarios v-if="tab === 'horarios'" />
     <GestionReservasAdmin v-if="tab === 'reservas'"/>
     <GestionIncidenciasAdmin v-if="tab === 'incidencias'"/>
+    <PanelReportes v-if="tab === 'reportes'"/>
   </div>
 </template>
 
@@ -36,6 +37,7 @@ import CrudHorarios from '@/components/admin/CrudHorarios.vue';
 import GestionReservasAdmin from '@/components/admin/GestionReservasAdmin.vue';
 import BandejaNotificaciones from '@/components/BandejaNotificaciones.vue';
 import GestionIncidenciasAdmin from '@/components/admin/GestionIncidenciasAdmin.vue';
+import PanelReportes from '@/components/admin/PanelReportes.vue';
 
 const auth = useAuthStore();
 const router = useRouter();
