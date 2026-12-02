@@ -33,3 +33,40 @@ proyecto-reservas-laboratorios/
         ├── services/api.js    # Capa de acceso a la API REST
         ├── stores/auth.js     # Store Pinia para sesión y token JWT
         └── views/             # Vistas principales por rol y Login
+```
+
+## Modelo de Datos (SQLite)
+
+La base de datos local (`backend/db/schema.sql`) cuenta con **7 tablas** relacionadas con restricciones `CHECK`, claves únicas e integridad referencial:
+
+| Tabla | Descripción | Relaciones clave |
+| :--- | :--- | :--- |
+| `usuarios` | Almacena cuentas (`admin`, `docente`, `estudiante`) con `password_hash` en bcrypt | Referenciada por `reservas`, `incidencias` y `notificaciones` |
+| `laboratorios` | Registro de laboratorios con ubicación, capacidad, software, foto y estado (`disponible`, `mantenimiento`) | Padre de `equipos`, `horarios_bloqueos` y `reservas` |
+| `equipos` | Inventario físico por laboratorio (`operativo`, `danado`, `en_reparacion`) | `laboratorio_id → laboratorios(id) ON DELETE CASCADE` |
+| `horarios_bloqueos` | Franjas de atención (`atencion`) y bloqueos (`bloqueo`) por fecha y hora | `laboratorio_id → laboratorios(id) ON DELETE CASCADE` |
+| `reservas` | Reservas de laboratorio completo (`equipo_id NULL`) o puesto/equipo individual | Referencia `usuarios`, `laboratorios` y `equipos` |
+| `incidencias` | Reportes de daños con prioridad (`baja`, `media`, `alta`) y seguimiento | Referencia `equipos` y `usuarios` |
+| `notificaciones` | Bandeja interna de alertas por usuario con estado de lectura | Referencia `usuarios` |
+
+> **Diagrama Entidad-Relación:** 
+
+![alt text](img/DIAGRAMA_ER_page-0001.jpg)
+
+
+
+## Endpoints Principales de la API
+
+Todas las rutas (excepto `/api/auth/login`) requieren el encabezado `Authorization: Bearer <token>`.
+
+| Módulo | Rutas | Acceso |
+| :--- | :--- | :--- |
+| **Autenticación** | `POST /api/auth/login` | Público |
+| **Usuarios** | `GET`, `POST`, `PUT /:id`, `DELETE /:id` en `/api/usuarios` | Admin |
+| **Laboratorios** | `GET` (todos) / `POST`, `PUT /:id`, `DELETE /:id` en `/api/laboratorios` | Autenticados / Admin |
+| **Equipos** | `GET` (todos) / `POST`, `PUT /:id`, `DELETE /:id` en `/api/equipos` | Autenticados / Admin |
+| **Horarios** | `GET /:laboratorioId?inicio&fin` / `POST`, `DELETE /:id` en `/api/horarios` | Autenticados / Admin |
+| **Reservas** | `GET`, `POST`, `PATCH /:id/resolver`, `PATCH /:id/cancelar` en `/api/reservas` | Según rol |
+| **Incidencias** | `GET`, `POST`, `PATCH /:id` en `/api/incidencias` | Según rol |
+| **Notificaciones** | `GET`, `PATCH /:id/leer` en `/api/notificaciones` | Autenticados |
+| **Reportes** | `GET /api/reportes` | Admin |
