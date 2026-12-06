@@ -46,7 +46,7 @@ export const horarioService = {
   obtenerPorLab: (labId, inicio, fin) =>
     apiFetch(`/horarios/${labId}?inicio=${inicio}&fin=${fin}`),
   crear: (h) => apiFetch('/horarios', { method: 'POST', body: JSON.stringify(h) }),
-  eliminar: (id) => apiFetch(`/horarios/${id}, { method: 'DELETE' }`),
+  eliminar: (id) => apiFetch(`/horarios/${id}`, { method: 'DELETE' }),
 };
 
 export const incidenciaService = {

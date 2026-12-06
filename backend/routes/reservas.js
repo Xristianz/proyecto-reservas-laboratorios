@@ -70,12 +70,12 @@ router.post('/', verificarToken, permitirRoles('docente', 'estudiante'), (req, r
 
   const bloqueo = db.prepare(`
     SELECT * FROM horarios_bloqueos
-    WHERE laboratorio_id = ? AND fecha = ? AND tipo = 'bloqueo'
+    WHERE laboratorio_id = ? AND fecha = ?
       AND hora_inicio < ? AND hora_fin > ?
   `).get(laboratorio_id, fecha, hora_fin, hora_inicio);
 
   if (bloqueo) {
-    return res.status(400).json({ error: `Franja bloqueada: ${bloqueo.motivo || 'No disponible'}` });
+    return res.status(400).json({ error: `Franja bloqueada/solicitada: ${bloqueo.motivo || 'No disponible'}` });
   }
 
   if (req.usuario.rol === 'docente') {
@@ -117,12 +117,12 @@ router.post('/', verificarToken, permitirRoles('docente', 'estudiante'), (req, r
 
   const reservaDocente = db.prepare(`
     SELECT id FROM reservas
-    WHERE laboratorio_id = ? AND fecha = ? AND equipo_id IS NULL AND estado = 'Aprobada'
+    WHERE laboratorio_id = ? AND fecha = ? AND equipo_id IS NULL AND estado in ('Aprobada', 'Pendiente')
       AND hora_inicio < ? AND hora_fin > ?
   `).get(laboratorio_id, fecha, hora_fin, hora_inicio);
 
   if (reservaDocente) {
-    return res.status(400).json({ error: 'El laboratorio está reservado por completo por un docente en esa franja' });
+    return res.status(400).json({ error: 'El laboratorio está reservado/solicitado por completo por un docente en esa franja' });
   }
 
   const equipoOcupado = db.prepare(`
