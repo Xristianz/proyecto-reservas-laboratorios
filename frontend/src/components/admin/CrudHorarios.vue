@@ -18,7 +18,7 @@
       <input v-model="form.hora_fin" type="time" required />
 
       <select v-model="form.tipo">
-        <option value="atencion">Franja de atenciÃ³n (Libre)</option>
+        <option value="atencion">Franja de atencion (Libre)</option>
         <option value="bloqueo">Bloqueo (Clase fija / Mantenimiento / Feriado)</option>
       </select>
 

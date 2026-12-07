@@ -42,7 +42,7 @@ proyecto-reservas-laboratorios/
 
 ### 1. Clonar el repositorio
 ```bash
-git clone [https://github.com/Xristianz/proyecto-reservas-laboratorios.git]
+git clone https://github.com/Xristianz/proyecto-reservas-laboratorios.git
 cd proyecto-reservas-laboratorios
 ```
 ### 2. Configurar y ejecutar el Backend (API + SQLite)
